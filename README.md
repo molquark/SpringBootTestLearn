@@ -1,0 +1,2 @@
+# SpringBootTestLearn
+写一个SpringBootDemo项目，按需添加简单功能， 然后编写单元测试和对应的集成测试。使用此项目学习SpringBoot中各种测试写法， 包含测试对应的配置以及各层各组件的Mock等。
