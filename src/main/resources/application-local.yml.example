@@ -1,0 +1,28 @@
+# ============================================================
+# 模板文件：复制本文件为 application-local.yml，填入你的真实连接信息。
+#   cp application-local.yml.example application-local.yml
+#
+# application-local.yml 已在 .gitignore 中，不会被提交到公开仓库。
+# 启动时激活 local profile 加载本文件：
+#   mvn spring-boot:run -Dspring-boot.run.profiles=local
+# 或在 IDE 的 Active profiles 中填 local。
+#
+# 提示：spring.autoconfigure.exclude: [] 会覆盖 application.yml 中的
+# exclude 配置，重新启用数据源 / MyBatis-Plus / Redis / MongoDB 自动配置。
+# ============================================================
+
+spring:
+  autoconfigure:
+    exclude: []
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/your_db
+    username: your_user
+    password: your_password
+
+  data:
+    redis:
+      host: localhost
+      password:
+    mongodb:
+      uri: mongodb://localhost:27017/your_db

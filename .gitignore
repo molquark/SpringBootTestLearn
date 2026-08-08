@@ -6,3 +6,6 @@ target/
 *.iml
 .vscode/
 .DS_Store
+
+# 私有连接配置（含真实地址/账号/密码），不要提交
+src/main/resources/application-local.yml

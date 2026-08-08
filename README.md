@@ -10,14 +10,23 @@
 - Redis (spring-data-redis)
 - MongoDB (spring-data-mongodb)
 
-## 快速开始
+## 配置私有连接（重要）
 
-1. 填写 `src/main/resources/application.yml` 中留空的数据库/缓存连接信息
-   （`spring.datasource`、`spring.data.redis`、`spring.data.mongodb`）。
-2. 填好后删除 `application.yml` 中 `spring.autoconfigure.exclude` 配置段，以启用
-   数据源 / MyBatis-Plus 自动配置。
-3. 启动应用：`mvn spring-boot:run`
-4. 访问 `http://localhost:8080/api/hello` 应返回 `Hello, World!`
+仓库是公开的，真实数据库/缓存连接信息**不要提交**。使用 Spring Profile 分离：
+
+1. 复制模板：`cp src/main/resources/application-local.yml.example src/main/resources/application-local.yml`
+2. 在 `application-local.yml` 中填入 PostgreSQL / Redis / MongoDB 的真实连接信息
+   （该文件已在 `.gitignore` 中，不会被提交）
+3. 启动时激活 local profile：
+
+   ```bash
+   mvn spring-boot:run -Dspring-boot.run.profiles=local
+   ```
+
+   IDE 中则在 Run Configuration 的 Active profiles 填 `local`。
+
+`application-local.yml` 中的 `spring.autoconfigure.exclude: []` 会覆盖
+`application.yml` 里的 exclude，自动启用数据源 / MyBatis-Plus / Redis / MongoDB。
 
 ## 运行测试
 
