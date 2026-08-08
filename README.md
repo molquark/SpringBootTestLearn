@@ -4,7 +4,7 @@
 
 ## 技术栈
 
-- Java 21, Spring Boot 3.5
+- Java 8, Spring Boot 2.7
 - Maven 管理依赖
 - PostgreSQL + MyBatis-Plus + Druid
 - Redis (spring-data-redis)

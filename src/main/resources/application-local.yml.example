@@ -20,9 +20,9 @@ spring:
     username: your_user
     password: your_password
 
+  redis:
+    host: localhost
+    password:
   data:
-    redis:
-      host: localhost
-      password:
     mongodb:
       uri: mongodb://localhost:27017/your_db
