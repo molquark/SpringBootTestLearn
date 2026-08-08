@@ -1,0 +1,61 @@
+spring:
+  application:
+    name: springboot-test-learn
+
+  # 数据库 / 缓存 / NoSQL 连接信息留空，待你填入真实地址、账号、密码后即可启用。
+  # 注意：因为连接信息尚未填写，默认排除数据源相关自动配置，避免启动报错。
+  #       填入下方连接信息后，把本 autoconfigure.exclude 段删除即可启用。
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceTransactionManagerAutoConfiguration
+      - com.alibaba.druid.spring.boot3.autoconfigure.DruidDataSourceAutoConfigure
+      - com.baomidou.mybatisplus.autoconfigure.MybatisPlusAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+      - org.springframework.boot.autoconfigure.mongo.MongoAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.mongo.MongoDataAutoConfiguration
+
+  datasource:
+    # PostgreSQL 连接信息：填入你的测试环境数据库地址/账号/密码
+    url:
+    username:
+    password:
+    driver-class-name: org.postgresql.Driver
+    # Druid 连接池配置
+    druid:
+      initial-size: 5
+      min-idle: 5
+      max-active: 20
+      max-wait: 60000
+      validation-query: SELECT 1
+      test-while-idle: true
+      test-on-borrow: false
+      test-on-return: false
+      pool-prepared-statements: true
+      max-pool-prepared-statement-per-connection-size: 20
+
+  data:
+    redis:
+      # Redis 连接信息：填入 host / password
+      host:
+      port: 6379
+      password:
+      database: 0
+      timeout: 3000ms
+    mongodb:
+      # MongoDB 连接信息：填入连接串
+      uri:
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+server:
+  port: 8080
